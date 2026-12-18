@@ -1,0 +1,463 @@
+/* Логистика */
+.travel-section,.bikes-section { background:#edf3ee }
+.travel-grid,.bikes-grid { display:grid; grid-template-columns:1.55fr 1fr; gap:24px; align-items:start }
+.timeline { padding:2px 29px }
+.leg { position:relative }
+.leg + .leg { border-top:1px solid var(--line) }
+.leg summary { padding:22px 0; gap:19px; min-height:97px }
+.leg summary:hover .leg-path strong,.stay summary:hover .stay-place strong { color:var(--sea) }
+.leg-date { flex:0 0 94px; font-size:15px; font-weight:580; letter-spacing:-.02em; text-transform:lowercase }
+.leg-symbol { width:42px; height:42px; flex-shrink:0; display:grid; place-items:center; background:#e9f4f0; border-radius:50%; color:var(--sea) }
+.leg-symbol.ferry { color:#32668a; background:#e8f1fa }
+.leg-path { display:block; line-height:1.4 }
+.leg-path strong { font-size:17px; font-weight:620; letter-spacing:-.023em }
+.leg-path small { margin-top:4px }
+.leg summary > .chevron,.stay summary > .chevron { margin-left:auto }
+.warning { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:520; margin-top:5px }
+.leg-notes { margin:-5px 22px 24px 174px; color:var(--muted); font-size:14px }
+.leg-notes > p { margin-bottom:5px }
+.leg-notes > .status { margin-top:5px }
+.transport-summary,.bike-info { padding:29px }
+.transport-summary h3 { margin-bottom:3px }
+.transport-line { border-bottom:1px solid var(--line); padding-block:21px }
+.transport-line > div,.sum-pair,.stay-summary { display:flex; align-items:center; justify-content:space-between; gap:14px }
+.transport-line > div { align-items:baseline; margin-bottom:10px; font-size:15px; font-weight:560; letter-spacing:-.016em }
+.transport-line b { white-space:nowrap; font-size:17px }
+.transport-line small { margin-top:9px; font-size:13px }
+.sum-pair { font-size:17px; font-weight:550; margin-top:22px; letter-spacing:-.02em }
+.sum-pair strong { font-size:23px; letter-spacing:-.03em }
+.transport-summary .text-link,.bike-info .text-link { margin-top:17px }
+.night-count,.progress-summary { color:var(--sea) }
+.intro { color:var(--muted); max-width:750px; margin:-13px 0 28px; line-height:1.6 }
+.stay-list { display:grid; gap:12px }
+.stay { overflow:hidden; scroll-margin-top:16px }
+.stay > summary { display:grid; grid-template-columns:102px 1.4fr 1.15fr .9fr .87fr 26px; gap:22px; padding:16px 27px 16px 17px }
+.stay > summary:focus-visible { outline-offset:-4px; border-radius:var(--card-radius) }
+.stay > summary:hover { background:#fbfdfb }
+.stay-photo { width:102px; height:73px; border-radius:13px }
+.stay-place,.stay-state,.stay-value { display:flex; flex-direction:column; gap:5px }
+.stay-place strong { font-size:20px; letter-spacing:-.032em }
+.stay-place > span,.stay-state small,.stay-value small { color:var(--muted); font-size:14px }
+.stay-place i { font-style:normal; padding:0 2px }
+.stay-value { text-align:right; overflow-wrap:anywhere; min-width:0 }
+.stay-value strong { font-size:18px; letter-spacing:-.023em }
+.stay-value.per strong { font-weight:530 }
+.stay-value.per { margin-right:12px }
+.stay-summary { padding:23px 30px; background:#dfeee7; color:#164e46; border-radius:18px; margin-top:20px; font-size:15px; gap:20px }
+.stay-summary strong { display:block; font-size:21px; letter-spacing:-.03em; margin-bottom:2px }
+.stay-summary span { display:block }
+.stay-details { margin-inline:24px; padding:24px 0; border-top:1px solid var(--line) }
+.stay-notes { display:flex; flex-wrap:wrap; gap:10px 24px; margin-bottom:20px; font-size:15px; color:var(--muted) }
+.stay-notes > p { display:flex; align-items:flex-start; gap:8px }
+.stay-notes svg { margin-top:2px; color:var(--sea) }
+.options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+.listing { border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; min-width:0 }
+.listing-cover { min-height:158px; position:relative; background:#f0f3ee }
+.listing-cover > *:not(small) { position:absolute; inset:0; width:100%; height:100% }
+.listing-cover small { position:absolute; inset:auto 0 0; background:#01262599; color:white; font-size:12px; padding:6px 12px }
+.missing-photo { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#526967; font-size:14px }
+.listing-data { flex:1; padding:20px; display:flex; flex-direction:column; gap:5px }
+.listing-name { color:var(--muted); font-size:14px }
+.listing-heading { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between }
+.listing-data dl { padding-block:12px; margin-block:auto; display:grid; gap:7px; font-size:14px }
+.listing-data dl > div,.listing-prices { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.listing-data dt { display:inline-flex; align-items:center; gap:6px; color:var(--muted) }
+.listing-data dd { text-align:right }
+.listing-data svg { width:16px; height:16px }
+.listing-prices { flex-wrap:wrap; padding-block:12px; border-top:1px solid var(--line); font-size:14px }
+.listing-prices span { color:var(--muted); display:block; margin-bottom:3px }
+.listing-prices strong { font-weight:600 }
+.listing-data .button { width:100%; font-size:14px; padding:10px 12px }
+.empty-listing { background:#f0f2ef; font-weight:510; color:#556864 }
+.listing-data .external { color:white }
+.single-option .listing { display:grid; grid-template-columns:1fr 1.3fr }
+.single-option .listing-cover { min-height:290px }
+.single-option .listing-data { padding:27px }
+
+/* Бюджет */
+.budget-section { background:#eaf3f1 }
+.budget-layout { display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.52fr); gap:24px; align-items:start }
+.budget-overview,.budget-tools { display:grid; gap:18px; min-width:0; grid-template-columns:minmax(0,1fr) }
+.budget-overview { position:sticky; top:90px }
+.budget-total,.shares,.parameters,.budget-table { padding:28px; min-width:0 }
+.budget-total { background:#095850; color:white; border-radius:var(--card-radius); overflow-wrap:anywhere }
+.total-label,.parameters-head,.parameters h3,.balance,.grand,.shares li,.check-footer,.inspection-title { display:flex; align-items:center; gap:10px }
+.total-label,.grand,.balance { font-size:16px; font-weight:530 }
+.total-label svg { color:var(--sun) }
+.budget-total > strong { display:block; font-size:clamp(36px,3.55vw,56px); letter-spacing:-.056em; font-weight:600; line-height:1.15; margin:10px 0 21px }
+.grand,.balance,.parameters-head,.inspection-title,.check-footer { justify-content:space-between }
+.grand { border-bottom:1px solid #ffffff3d; padding-bottom:18px; margin-bottom:18px }
+.grand strong { font-size:19px; letter-spacing:-.02em }
+.balance { color:#ffdf8a; font-weight:530; font-size:15px; margin-bottom:6px }
+.balance b { font-size:17px; text-align:right }
+.balance.over { color:#ffd0c0 }
+.budget-total small { color:#d5ede9; font-size:13px }
+.shares h3 { font-size:21px }
+.share-chart { display:flex; margin-block:20px; height:14px; overflow:hidden; background:#e9f1ef; border-radius:30px }
+.share-chart span { transition:width .25s ease }
+.share-chart span + span { box-shadow:inset 2px 0 white }
+.shares li { gap:10px; font-size:14px; font-weight:500; line-height:1.45 }
+.shares li + li { margin-top:13px }
+.shares li::before { content:''; background:var(--marker); border-radius:50%; width:10px; height:10px; flex-shrink:0 }
+.shares li b { margin-left:auto }
+.parameters-head { margin:-5px 0 16px }
+.parameters h3 svg { color:var(--sea) }
+.main-params,.rate-params,.edit-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px }
+.rate-params,.day-params { grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:16px }
+.number-field { display:flex; flex-direction:column; min-width:0; gap:7px }
+.field-caption { display:block; font-size:14px; font-weight:550; line-height:1.3 }
+.input-box,.stepper { display:flex; min-width:0; align-items:center; border-radius:13px; background:white;
+  border:1px solid #c9d8d2; min-height:48px; transition:border-color .2s,box-shadow .2s }
+.input-box:focus-within,.stepper:focus-within { border-color:var(--sea); box-shadow:0 0 0 3px #046b6020 }
+.input-box.invalid { border-color:#c8733a }
+.input-box input { flex:1; min-width:0; width:100%; padding:11px 6px 11px 15px; background:transparent;
+  font-size:16px; border:0; line-height:24px; outline:none; font-weight:560; color:var(--ink) }
+.input-box span { color:var(--muted); padding-right:14px; font-size:14px }
+.field-error { font-size:12px; line-height:1.18 }
+.stepper { margin-top:7px; position:relative }
+.stepper .number-field { flex:1 }
+.stepper .input-box { border:0; min-height:0; box-shadow:none }
+.stepper input { text-align:center; padding-inline:0 }
+.stepper button { width:48px; height:46px; display:grid; place-items:center; color:var(--sea); border-radius:12px }
+.stepper button:hover:not(:disabled) { background:var(--sky) }
+.stepper button:disabled { opacity:.45 }
+.stepper .field-error { position:absolute; top:100%; margin-top:2px; left:1px; background:white; z-index:1 }
+.parameters > small,.expense-inputs > small { font-size:13px; margin-top:12px }
+.budget-table > p { font-size:14px; color:var(--muted); margin:7px 0 15px }
+.row-grid {
+  display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1.04fr) 20px;
+  align-items:center; gap:10px; width:100%; padding-block:16px; font-size:15px; letter-spacing:-.013em;
+  font-variant-numeric:tabular-nums; line-height:1.38; overflow-wrap:anywhere
+}
+.row-grid > :nth-child(2),.row-grid > :nth-child(3) { text-align:right; font-weight:560 }
+.table-heading { padding-block:11px; color:var(--muted); font-size:13px; font-weight:530 }
+.expense-row { border-top:1px solid var(--line) }
+.expense-row > button svg { margin-left:auto; transition:transform .2s; color:var(--sea) }
+.expense-row > button:hover,.expense-row.open > button { color:var(--sea) }
+.expense-row > button:hover > span:first-child { text-decoration:underline; text-underline-offset:3px }
+.expense-inputs { background:#f2f7f4; padding:18px; margin-bottom:14px; border-radius:16px }
+.expense-inputs > .number-field { max-width:360px }
+.subtotal { background:#edf4ef; border-radius:10px; position:relative; color:var(--deep); box-shadow:0 0 0 1px #edf4ef }
+.subtotal,.grand-row { padding-inline:12px; width:calc(100% + 24px); margin-inline:-12px }
+.subtotal + .expense-row { border:0 }
+.row-grid strong { font-weight:640 }
+.grand-row { font-size:17px; padding-bottom:0; margin-top:6px }
+.budget-tools > .personal-note { padding-inline:5px }
+.compact-total,.shares-mobile { display:none }
+@media (max-width:1000px), (max-height:790px) {
+  .compact-total.pinned {
+    display:flex; align-items:center; justify-content:space-between; gap:9px; position:fixed; z-index:3; top:78px;
+    inset-inline:var(--gutter); max-width:860px; margin:auto;
+    background:var(--deep); color:white; border-radius:16px; padding:10px 18px; font-size:12px;
+    box-shadow:0 6px 15px #08423d1a; overflow-wrap:anywhere
+  }
+  .compact-total span { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 10px }
+  .compact-total b { font-size:16px }
+  .compact-total span:first-child b { color:var(--sun) }
+  .budget-tools :is(button,input) { scroll-margin-block:85px 15px }
+}
+
+/* Отдых и подготовка */
+.leisure { display:grid; grid-template-columns:.94fr 1.06fr; overflow:hidden; min-height:402px }
+.leisure-photo { position:relative; isolation:isolate; display:flex; align-items:flex-end; padding:33px; color:white; background:var(--deep) }
+.leisure-photo img,.leisure-photo::after { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+.leisure-photo::after { content:''; background:linear-gradient(180deg,transparent 35%,#052930af) }
+.leisure-photo strong { display:block; font-size:42px; letter-spacing:-.05em; line-height:1.15; margin-top:5px }
+.leisure-photo span { font-size:16px; font-weight:550 }
+.leisure-content { padding:clamp(28px,3.2vw,56px); align-self:center }
+.leisure-heading,.event-note summary,.bike-head,.safety h3,.safety li,.taxi,.task-heading { display:flex; align-items:center; gap:12px }
+.leisure-heading h3 { font-size:clamp(25px,2.1vw,36px) }
+.leisure-heading svg,.event-note svg,.safety svg,.task-heading svg { color:var(--sea) }
+.leisure-content > p { line-height:1.6; margin:15px 0 23px; color:var(--muted) }
+.festivals > div { display:flex; align-items:baseline; gap:26px; border-top:1px solid var(--line); padding-block:13px }
+.festivals > div > span { font-size:15px; font-weight:520; width:80px }
+.festivals a { font-size:16px }
+.event-note { margin-top:8px; color:var(--muted); font-size:14px }
+.event-note summary { width:fit-content; gap:8px; padding-block:6px; font-weight:540 }
+.event-note p { margin-top:9px }
+.event-note summary:hover { color:var(--sea) }
+.pills { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px }
+.pills li { border-radius:28px; background:#e9f4f0; color:#205951; padding:8px 14px; font-weight:530; font-size:14px }
+.bikes-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px }
+.bike-head { gap:22px }
+.bike-head img { width:115px; height:115px; border-radius:16px }
+.bike-head p,.bike-formula,.safety li,.check-list label { color:#415b5b; font-size:15px; line-height:1.55 }
+.bike-head p { margin-top:8px }
+.bike-days { display:grid; grid-template-columns:repeat(3,1fr); margin:24px 0 20px; padding-block:16px; border-block:1px solid var(--line) }
+.bike-days > div { text-align:center; font-size:14px; color:var(--muted) }
+.bike-days > div + div { border-left:1px solid var(--line) }
+.bike-days b { display:block; font-size:17px; color:var(--ink); margin-top:3px; letter-spacing:-.02em }
+.bike-info small { font-size:13px; margin-top:6px }
+.safety { padding:30px 6px 0 }
+.safety h3 { font-size:21px; margin-bottom:14px }
+.safety li { align-items:flex-start }
+.safety li + li { margin-top:9px }
+.safety li svg { margin-top:3px }
+.safety .external { margin:16px 0 0 30px }
+.inspection,.check-grid .card { padding:29px }
+.inspection-title span { font-size:15px; font-weight:600; color:var(--sea); white-space:nowrap }
+.inspection .switcher { margin-block:20px 10px; background:#f0f3f0; width:100% }
+.inspection .switcher button { flex:1; padding-inline:10px }
+.check-list li + li { border-top:1px solid var(--line) }
+.check-list label { padding-block:14px; display:flex; align-items:flex-start; gap:12px; cursor:pointer; position:relative; color:var(--ink) }
+.check-list input { position:absolute; width:22px; height:22px; opacity:0; margin:0 }
+.box { border:1.5px solid #93ada6; display:grid; place-items:center; width:22px; height:22px; flex-shrink:0;
+  border-radius:7px; color:transparent; transition:background .16s ease,color .16s ease,border .16s ease }
+.check-list label:hover .box { border-color:var(--sea) }
+.check-list input:focus-visible + .box { outline:3px solid #067f86; outline-offset:3px }
+.check-list input:checked + .box { color:white; background:var(--sea); border-color:var(--sea) }
+.check-list input:checked ~ span:last-child { color:#657672; text-decoration:line-through }
+.check-footer { margin-top:18px; gap:18px }
+.inspection .check-footer { border-top:1px solid var(--line); padding-top:14px; margin-top:3px }
+.inspection .personal-note { font-size:13px }
+.taxi { padding:19px 25px; border-radius:17px; margin-top:16px; background:#fff0cd; color:#714507; font-weight:600; font-size:16px }
+.checklist-section progress { display:block; border:0; height:8px; width:100%; border-radius:8px; background:#e1ebe6; overflow:hidden; margin-bottom:28px; accent-color:var(--sea) }
+.checklist-section progress::-webkit-progress-bar { background:#e1ebe6 }
+.checklist-section progress::-webkit-progress-value { background:var(--sea); transition: width .3s ease }
+.checklist-section progress::-moz-progress-bar { background:var(--sea) }
+.check-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
+.task-heading { margin-bottom:12px }
+.task-heading h3 { font-size:20px }
+.check-grid .card { padding-bottom:16px }
+@media (max-height:790px) {
+  .budget-overview { position:static }
+}
+@media (max-width:1220px) {
+  .travel-grid,.budget-layout { gap:20px }
+  .transport-summary,.bike-info,.inspection,.check-grid .card,.budget-total,.shares,.parameters,.budget-table { padding:23px }
+  .travel-grid { grid-template-columns:1.5fr 1fr }
+  .timeline { padding-inline:22px }
+  .leg summary { gap:15px }
+  .leg-date { flex-basis:86px }
+  .leg-notes { margin-left:158px }
+  .leg-symbol { width:40px; height:40px }
+  .stay > summary { grid-template-columns:90px 1.35fr 1.2fr 1fr .95fr 22px; gap:14px; padding-right:21px }
+  .stay-photo { width:90px; height:68px }
+  .stay-place strong { font-size:18px }
+  .stay-place > span,.stay-state small,.stay-value small { font-size:13px }
+  .stay-value.per { margin-right:4px }
+  .budget-layout { grid-template-columns:minmax(0,.84fr) minmax(0,1.52fr) }
+  .row-grid { font-size:14px; gap:9px }
+  .grand-row { font-size:16px }
+  .bike-head img { width:94px; height:106px }
+  .bike-head { gap:16px }
+  .bikes-grid { gap:20px }
+  .check-grid { gap:14px }
+  .check-grid .card { padding:21px 19px 13px }
+  .task-heading h3 { font-size:18px }
+  .inspection .check-footer { display:block }
+}
+@media (max-width:1000px) {
+  .travel-grid { grid-template-columns:1fr }
+  .leg-date { flex-basis:96px }
+  .leg-notes { margin-left:166px }
+  .leg summary { padding-block:17px; min-height:88px }
+  .transport-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
+  .transport-summary h3 { grid-column:1/-1 }
+  .transport-line { border:0; padding-block:0 }
+  .transport-line > div { flex-direction:column; gap:6px }
+  .transport-line > div span { min-height:44px }
+  .transport-summary .sum-pair { grid-column:span 2; justify-content:flex-start; margin:0 }
+  .transport-summary .text-link { margin:0 }
+  .stay > summary { grid-template-columns:86px minmax(155px,1.45fr) minmax(140px,1fr) 1fr 22px;
+    grid-template-areas:'photo loc state total chevron' 'photo loc state person chevron'; gap:4px 13px; padding:16px }
+  .stay-photo { width:86px; height:70px; grid-area:photo }
+  .stay-place { grid-area:loc }
+  .stay-state { grid-area:state }
+  .stay-value { grid-area:total; gap:1px }
+  .stay-value.per { grid-area:person; flex-direction:row; justify-content:flex-end; align-items:center; margin-right:0; gap:4px }
+  .stay-value.per strong,.stay-value.per small { font-size:13px; color:var(--muted) }
+  .stay-value.per small { font-size:0 }
+  .stay-value.per small::after { content:'/ чел.'; font-size:13px }
+  .stay > summary > .chevron { grid-area:chevron }
+  .stay-summary { padding:20px 22px; font-size:14px }
+  .stay-summary > span { max-width:42%; text-align:right }
+  .stay-details { margin-inline:16px; padding-block:16px }
+  .options { gap:12px }
+  .listing-data { padding:16px }
+  .listing-data dl > div,.listing-prices,.listing-name { font-size:13px }
+  .listing-data dt { gap:4px }
+  .listing-cover { min-height:123px }
+  .listing-prices { flex-direction:column; align-items:stretch }
+  .listing-prices > div { display:flex; justify-content:space-between; gap:4px; flex-wrap:wrap }
+  .single-option .listing { grid-template-columns:.8fr 1.2fr }
+  .single-option .listing-data { padding:23px }
+  .budget-layout { grid-template-columns:minmax(0,1fr) }
+  .budget-overview { position:static; grid-template-columns:1fr 1fr }
+  .budget-total { display:flex; flex-direction:column; justify-content:center }
+  .budget-total > strong { font-size:40px }
+  .shares li + li { margin-top:9px }
+  .row-grid { font-size:15px }
+  .grand-row { font-size:17px }
+  .leisure { grid-template-columns:.75fr 1.25fr; min-height:370px }
+  .leisure-photo { padding:25px }
+  .leisure-photo strong { font-size:36px }
+  .bike-head { align-items:flex-start }
+  .bike-head img { width:75px; height:92px }
+  .bike-head p { font-size:14px }
+  .bike-info,.inspection { padding:20px }
+  .check-grid { grid-template-columns:1fr }
+  .task-heading { margin-bottom:10px }
+  .task-heading h3 { font-size:20px }
+  .check-grid .card { padding:23px 24px 12px }
+  .check-grid .check-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:22px }
+  .check-grid .check-list li:nth-child(2) { border:0 }
+  .safety { padding-top:24px }
+  .taxi { padding:16px }
+  .bike-days b { font-size:15px }
+}
+@media (max-width:760px) {
+  .intro { font-size:15px; margin:-5px 0 23px }
+  .stay > summary { grid-template-columns:74px 1fr 19px; grid-template-areas:
+    'photo loc chevron' 'photo state chevron' 'total total total' 'person person person'; gap:6px 14px; padding:15px }
+  .stay-photo { width:74px; height:80px }
+  .stay-place { gap:2px }
+  .stay-state { flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px 10px }
+  .stay-state small { font-size:12px }
+  .stay-value,.stay-value.per { flex-direction:row; justify-content:space-between; align-items:center }
+  .stay-value:not(.per) { border-top:1px solid var(--line); padding-top:11px; margin-top:7px }
+  .stay-value.per strong,.stay-value.per small { font-size:14px }
+  .stay-value.per small::after { display:none }
+  .stay-value strong { font-size:16px }
+  .stay-value small { font-size:14px }
+  .stay-summary { display:block; padding:19px 18px }
+  .stay-summary > span { margin-top:7px; max-width:100%; text-align:left }
+  .stay-summary strong { font-size:19px }
+  .options,.single-option .listing { grid-template-columns:1fr }
+  .single-option .listing-cover,.listing-cover { min-height:145px }
+  .listing-data,.single-option .listing-data { padding:18px }
+  .listing-prices,.listing-data dl > div { font-size:14px }
+  .listing-data dl > div { flex-wrap:wrap }
+  .budget-overview { grid-template-columns:minmax(0,1fr) }
+  .compact-total.pinned { top:67px }
+  .shares h3 { display:none }
+  .shares-mobile { display:flex; justify-content:space-between; align-items:center; width:100%;
+    font-weight:600; font-size:17px; letter-spacing:-.02em; min-height:32px }
+  .budget-overview .shares { padding-block:14px 18px }
+  .budget-overview .share-chart { margin-block:11px 0; height:10px }
+  .shares:not(.expanded) ul { display:none }
+  .shares.expanded svg { transform:rotate(180deg) }
+  .shares.expanded ul { margin-top:16px }
+  .budget-total > strong { font-size:43px }
+  .budget-hint { font-size:14px }
+  .budget-section .section-heading { gap:7px }
+  .main-params,.rate-params,.edit-grid { gap:10px }
+  .field-caption { font-size:13px }
+  .expense-inputs { padding:14px }
+  .row-grid { font-size:14px; gap:6px; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1.12fr) 18px }
+  .table-heading { font-size:13px }
+  .leisure { grid-template-columns:1fr }
+  .leisure-photo { min-height:245px }
+  .leisure-content { padding:25px 22px }
+  .leisure-content > p { margin:13px 0 19px }
+  .bikes-grid { grid-template-columns:1fr; gap:24px }
+  .bike-head img { width:98px; height:95px }
+  .bike-info,.inspection { padding:22px }
+  .inspection .check-footer { display:flex }
+  .check-grid .check-list { grid-template-columns:1fr }
+  .check-grid .check-list li:nth-child(2) { border-top:1px solid var(--line) }
+  .check-footer { flex-wrap:wrap; gap:7px }
+  .check-footer .personal-note { font-size:13px }
+  .check-grid .card { padding:20px 21px 9px }
+  .checklist-section progress { margin-bottom:21px }
+}
+@media (max-width:600px) {
+  .transport-summary { display:block }
+  .transport-line { padding-block:16px; border-bottom:1px solid var(--line) }
+  .transport-line > div { flex-direction:row; align-items:flex-start; justify-content:space-between; gap:12px }
+  .transport-line > div span { min-height:0 }
+  .transport-summary .sum-pair { margin:15px 0; justify-content:space-between }
+  .travel-grid { gap:15px }
+  .travel-section .section-heading,.bikes-section .section-heading { gap:9px }
+  .timeline { padding:0 16px }
+  .leg summary { display:grid; grid-template-columns:36px 1fr 20px; gap:4px 11px; padding:16px 0 }
+  .leg-symbol { grid-area:1/1/3/2; width:36px; height:36px; align-self:start; margin-top:3px }
+  .leg-symbol svg { width:17px }
+  .leg-date { grid-area:1/2; color:var(--sea); font-size:13px }
+  .leg-path { grid-area:2/2 }
+  .leg summary > .chevron { grid-area:1/3/3/4 }
+  .leg-path strong { font-size:16px }
+  .leg-path small,.leg-notes,.warning { font-size:13px }
+  .leg-notes { margin:-3px 4px 16px 47px }
+  .leg-notes .status { margin-top:4px }
+  .transport-summary,.shares,.budget-total { padding:20px }
+  .status { font-size:12px; padding:5px 10px }
+  .main-params { grid-template-columns:1fr 1.25fr }
+  .budget-layout,.budget-overview,.budget-tools { gap:14px }
+  .budget-total > strong { font-size:40px }
+  .parameters,.budget-table { padding:18px 15px }
+  .parameters .reset { font-size:13px }
+  .parameters h3 { font-size:19px; gap:7px }
+  .parameters-head { margin:-4px 0 12px; gap:5px }
+  .stepper button { width:38px }
+  .input-box input { padding-inline:10px 4px }
+  .stepper input { padding-inline:0 }
+  .input-box span { padding-right:10px; font-size:13px }
+  .stepper .field-error { white-space:nowrap; padding:2px }
+  .rate-params { gap:9px }
+  .row-grid { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) 15px; gap:6px; font-size:13px; letter-spacing:-.024em; padding-block:14px }
+  .row-grid > :nth-child(2),.row-grid > :nth-child(3) { line-height:1.45 }
+  .table-heading { font-size:12px }
+  .grand-row { padding-bottom:2px; font-size:14px }
+  .subtotal,.grand-row { padding-inline:8px; width:calc(100% + 16px); margin-inline:-8px }
+  .expense-inputs { padding:13px }
+  .expense-inputs .edit-grid { grid-template-columns:1fr }
+  .expense-inputs .day-params { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
+  .leisure-photo { min-height:200px; padding:23px }
+  .leisure-photo strong { font-size:32px }
+  .leisure-content { padding:23px 18px }
+  .leisure-heading { gap:9px }
+  .leisure-heading h3 { font-size:23px }
+  .leisure-heading svg { width:23px }
+  .festivals > div { gap:8px }
+  .festivals > div > span { font-size:14px; width:73px }
+  .festivals a { font-size:15px }
+  .event-note { font-size:13px }
+  .bike-head { gap:15px }
+  .bike-head img { width:79px; height:100px }
+  .bike-head h3 { font-size:20px }
+  .bike-info,.inspection { padding:19px 17px }
+  .safety { padding-inline:2px }
+  .safety .external { margin-left:0 }
+  .check-list label { padding-block:13px; font-size:14px }
+  .inspection .switcher button,.section-heading .switcher button { padding-inline:9px }
+  .inspection-title h3 { font-size:20px }
+  .inspection .check-footer { gap:5px }
+  .check-footer .reset { margin-top:0 }
+  .check-grid .card { padding:19px 16px 8px }
+  .task-heading h3 { font-size:19px }
+  .task-heading { gap:10px }
+  .taxi { font-size:15px }
+  .progress-summary { font-size:14px }
+  .checklist-section .section-heading { gap:12px }
+}
+@media (max-width:374px) {
+  .leg summary { gap:4px 9px; grid-template-columns:33px 1fr 20px }
+  .leg-notes { margin-left:42px }
+  .stay > summary { grid-template-columns:55px 1fr 17px; gap:6px 9px; padding:13px }
+  .stay-photo { width:55px; height:66px }
+  .stay-place strong { font-size:16px }
+  .stay-place > span { font-size:12px }
+  .stay-notes p { font-size:14px }
+  .parameters h3 svg { display:none }
+  .field-caption { font-size:12px }
+  .rate-params { gap:6px }
+  .parameters,.budget-table { padding-inline:11px }
+  .row-grid { font-size:12px; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 13px; gap:4px }
+  .row-grid svg { width:14px }
+  .table-heading { font-size:11px }
+  .input-box input { padding-left:7px }
+  .input-box span { padding-right:7px }
+  .stepper button { width:31px }
+  .stepper input { padding:0 }
+  .grand-row { font-size:12.5px }
+  .balance { font-size:14px; gap:4px }
+  .share-chart { margin-block:15px }
+  .shares li { font-size:13px }
+  .bike-head img { width:61px; height:77px }
+  .bike-head h3 { font-size:18px }
+  .inspection .switcher button,.section-heading .switcher button { padding-inline:6px; font-size:13px }
+  .check-list label { gap:10px }
+  .task-heading h3 { font-size:17px }
+  .taxi { font-size:14px; padding:14px 12px }
+}
